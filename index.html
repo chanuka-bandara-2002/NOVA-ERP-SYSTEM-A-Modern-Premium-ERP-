@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA ERP — Sign In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    body { background: #0F172A; }
+    .glow { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; }
+    .login-panel { background:#fff; border-radius:20px; box-shadow:0 32px 64px rgba(0,0,0,.35); overflow:hidden; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+
+  <!-- Background glows -->
+  <div class="glow w-96 h-96 bg-indigo-600/20 top-[-120px] left-[-120px]"></div>
+  <div class="glow w-80 h-80 bg-purple-600/15 bottom-[-80px] right-[-80px]"></div>
+  <div class="glow w-56 h-56 bg-indigo-400/10 top-1/2 right-1/4"></div>
+
+  <div class="login-panel w-full max-w-[880px] flex relative z-10">
+
+    <!-- ── Left brand panel ── -->
+    <div class="hidden lg:flex flex-col justify-between bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 p-10 w-[420px] flex-shrink-0 text-white">
+      <div>
+        <!-- Logo -->
+        <div class="flex items-center gap-3 mb-12">
+          <div class="w-10 h-10 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+          </div>
+          <div>
+            <div class="font-bold text-xl tracking-tight">NOVA ERP</div>
+            <div class="text-indigo-200 text-xs">Enterprise Resource Planning</div>
+          </div>
+        </div>
+
+        <h2 class="text-[28px] font-bold leading-snug mb-4">Run your entire<br>business from one place</h2>
+        <p class="text-indigo-200 text-sm leading-relaxed">Unified HR, Sales, Inventory, and Analytics — built for teams that move fast and scale with confidence.</p>
+
+        <div class="mt-8 space-y-3">
+          <div class="flex items-center gap-3 text-sm text-indigo-100">
+            <div class="w-7 h-7 bg-white/10 rounded-lg flex items-center justify-center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            Real-time dashboards & KPI analytics
+          </div>
+          <div class="flex items-center gap-3 text-sm text-indigo-100">
+            <div class="w-7 h-7 bg-white/10 rounded-lg flex items-center justify-center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            Multi-role user & permission management
+          </div>
+          <div class="flex items-center gap-3 text-sm text-indigo-100">
+            <div class="w-7 h-7 bg-white/10 rounded-lg flex items-center justify-center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            Smart inventory & stock management
+          </div>
+          <div class="flex items-center gap-3 text-sm text-indigo-100">
+            <div class="w-7 h-7 bg-white/10 rounded-lg flex items-center justify-center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            Full HR, payroll & attendance module
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="flex -space-x-2">
+            <div class="w-8 h-8 rounded-full bg-indigo-400 border-2 border-indigo-700 flex items-center justify-center text-xs font-semibold">AJ</div>
+            <div class="w-8 h-8 rounded-full bg-violet-400 border-2 border-indigo-700 flex items-center justify-center text-xs font-semibold">SW</div>
+            <div class="w-8 h-8 rounded-full bg-pink-400 border-2 border-indigo-700 flex items-center justify-center text-xs font-semibold">MC</div>
+          </div>
+          <p class="text-indigo-200 text-xs">Trusted by 2,400+ businesses worldwide</p>
+        </div>
+        <p class="text-xs text-indigo-400">© 2026 NOVA ERP · All rights reserved</p>
+      </div>
+    </div>
+
+    <!-- ── Right login form ── -->
+    <div class="flex-1 p-10 flex flex-col justify-center">
+      <!-- Mobile logo -->
+      <div class="flex lg:hidden items-center gap-2 mb-8">
+        <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+        </div>
+        <span class="font-bold text-xl text-slate-900">NOVA ERP</span>
+      </div>
+
+      <h1 class="text-[26px] font-bold text-slate-900 mb-1.5">Welcome back</h1>
+      <p class="text-slate-500 text-sm mb-8">Sign in to your workspace to continue.</p>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5" novalidate>
+        <div>
+          <label class="form-label">Email address</label>
+          <input type="email" id="email" class="form-input" placeholder="you@company.com" value="admin@nova.com" required autocomplete="email">
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="form-label" style="margin:0">Password</label>
+            <a href="#" class="text-xs text-indigo-600 hover:text-indigo-800 transition-colors">Forgot password?</a>
+          </div>
+          <div class="relative">
+            <input type="password" id="password" class="form-input pr-10" placeholder="••••••••" value="password" required autocomplete="current-password">
+            <button type="button" onclick="togglePwd()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <svg id="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <input type="checkbox" id="remember" class="w-4 h-4 rounded accent-indigo-600" checked>
+          <label for="remember" class="text-sm text-slate-600 cursor-pointer">Keep me signed in for 30 days</label>
+        </div>
+        <button id="login-btn" type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors text-sm flex items-center justify-center gap-2">
+          <span id="btn-text">Sign in to NOVA ERP</span>
+          <svg id="btn-spinner" class="hidden animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </button>
+      </form>
+
+      <div class="mt-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Demo access</p>
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-medium text-slate-700">Admin</span>
+            <span class="text-slate-500 font-mono">admin@nova.com</span>
+          </div>
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-medium text-slate-700">Manager</span>
+            <span class="text-slate-500 font-mono">manager@nova.com</span>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mt-2">Any password works in demo mode.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      const text = document.getElementById('btn-text');
+      const spin = document.getElementById('btn-spinner');
+      btn.disabled = true;
+      text.textContent = 'Signing in…';
+      spin.classList.remove('hidden');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1400);
+    }
+    function togglePwd() {
+      const inp = document.getElementById('password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+</body>
+</html>

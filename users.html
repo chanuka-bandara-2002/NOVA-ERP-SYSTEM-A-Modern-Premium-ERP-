@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management — NOVA ERP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-slate-50">
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebarOverlay()"></div>
+<div class="flex">
+
+<!-- SIDEBAR -->
+<aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-slate-900 flex flex-col z-40 overflow-y-auto">
+  <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700/50 flex-shrink-0">
+    <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div>
+    <div><div class="text-white font-bold text-[17px] leading-none">NOVA</div><div class="text-indigo-400 text-[11px] font-medium mt-0.5">ERP System</div></div>
+  </div>
+  <nav class="flex-1 px-3 py-4">
+    <p class="text-[10.5px] font-semibold text-slate-500 uppercase tracking-widest mb-2 px-2">Main Menu</p>
+    <div class="space-y-0.5">
+      <a href="dashboard.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+      <a href="users.html" class="nav-link active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management</a>
+      <a href="inventory.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>Inventory</a>
+      <a href="sales.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Sales</a>
+      <a href="hr.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>HR Management</a>
+      <a href="reports.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Reports</a>
+    </div>
+    <p class="text-[10.5px] font-semibold text-slate-500 uppercase tracking-widest mt-5 mb-2 px-2">System</p>
+    <div class="space-y-0.5">
+      <a href="#" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
+    </div>
+  </nav>
+  <div class="px-4 py-4 border-t border-slate-700/50 flex-shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="avatar" style="width:34px;height:34px;background:#6366F1;font-size:12px;">AJ</div>
+      <div class="flex-1 min-w-0"><div class="text-white text-[13px] font-medium truncate">Alex Johnson</div><div class="text-slate-400 text-[11px]">Administrator</div></div>
+      <a href="index.html" title="Sign out" class="text-slate-400 hover:text-red-400 p-1 transition-colors"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></a>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main-content" class="flex-1 ml-64">
+  <!-- NAVBAR -->
+  <header class="bg-white border-b border-slate-200 px-6 h-16 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-4">
+      <button onclick="toggleSidebar()" class="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div>
+        <h1 class="text-[15px] font-semibold text-slate-900">User Management</h1>
+        <p class="text-[11px] text-slate-400">Manage team members & roles</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="hidden md:flex search-wrap" style="width:220px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="global-search" type="text" placeholder="Search users…" oninput="filterUsers(this.value)">
+      </div>
+      <button class="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-red-500 rounded-full"></span></button>
+      <div class="dropdown">
+        <button onclick="toggleDropdown('nav-dd')" class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+          <div class="avatar" style="width:28px;height:28px;background:#6366F1;font-size:10px;">AJ</div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="nav-dd" class="dropdown-menu">
+          <div class="px-4 py-3 border-b border-slate-100"><p class="text-[13px] font-semibold">Alex Johnson</p><p class="text-xs text-slate-400">admin@nova.com</p></div>
+          <a href="index.html" class="dropdown-item danger">Sign out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="p-6 space-y-5">
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="kpi-card"><p class="text-2xl font-bold text-slate-900">7</p><p class="text-sm text-slate-500 mt-1">Total Users</p></div>
+      <div class="kpi-card"><p class="text-2xl font-bold text-emerald-600">6</p><p class="text-sm text-slate-500 mt-1">Active</p></div>
+      <div class="kpi-card"><p class="text-2xl font-bold text-violet-600">2</p><p class="text-sm text-slate-500 mt-1">Managers</p></div>
+      <div class="kpi-card"><p class="text-2xl font-bold text-amber-600">1</p><p class="text-sm text-slate-500 mt-1">Admin</p></div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
+        <select id="role-filter" onchange="applyFilters()" class="form-select" style="width:auto;">
+          <option value="">All Roles</option>
+          <option value="Admin">Admin</option>
+          <option value="Manager">Manager</option>
+          <option value="Staff">Staff</option>
+        </select>
+        <select id="status-filter" onchange="applyFilters()" class="form-select" style="width:auto;">
+          <option value="">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+      <button onclick="openModal('add-user-modal')" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add User
+      </button>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="data-table" id="users-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Role</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- ══ Add/Edit User Modal ══ -->
+<div id="add-user-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="text-lg font-bold text-slate-900" id="modal-user-title">Add New User</h3>
+      <button onclick="closeModal('add-user-modal')" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <form onsubmit="saveUser(event)" class="space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="form-label">First Name</label><input class="form-input" id="user-fname" placeholder="Alex" required></div>
+        <div><label class="form-label">Last Name</label><input class="form-input" id="user-lname" placeholder="Johnson" required></div>
+      </div>
+      <div><label class="form-label">Email Address</label><input type="email" class="form-input" id="user-email" placeholder="alex@nova.com" required></div>
+      <div><label class="form-label">Phone Number</label><input type="tel" class="form-input" id="user-phone" placeholder="+1 555-0000"></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="form-label">Role</label>
+          <select class="form-select" id="user-role">
+            <option>Admin</option><option selected>Staff</option><option>Manager</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Department</label>
+          <select class="form-select" id="user-dept">
+            <option>Management</option><option>Engineering</option><option>Sales</option><option>HR</option><option>Finance</option><option>Marketing</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="form-label">Status</label>
+        <select class="form-select" id="user-status"><option>Active</option><option>Inactive</option></select>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="closeModal('add-user-modal')" class="btn btn-secondary flex-1">Cancel</button>
+        <button type="submit" class="btn btn-primary flex-1">Save User</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ══ Delete Confirm Modal ══ -->
+<div id="delete-user-modal" class="modal-overlay">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="text-center">
+      <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Delete User</h3>
+      <p class="text-sm text-slate-500 mb-6">Are you sure you want to delete <strong id="delete-user-name"></strong>? This action cannot be undone.</p>
+      <div class="flex gap-3">
+        <button onclick="closeModal('delete-user-modal')" class="btn btn-secondary flex-1">Cancel</button>
+        <button onclick="confirmDelete()" class="btn btn-danger flex-1" style="background:#ef4444;color:white;">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ View User Modal ══ -->
+<div id="view-user-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-slate-900">User Profile</h3>
+      <button onclick="closeModal('view-user-modal')" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div id="view-user-content"></div>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+const roleColors = { Admin:'badge-purple', Manager:'badge-blue', Staff:'badge-gray' };
+let editingId = null;
+let deletingId = null;
+let users = [...DB.users];
+
+function renderUsers(list) {
+  const tbody = document.getElementById('users-tbody');
+  tbody.innerHTML = '';
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-10 text-slate-400 text-sm">No users found.</td></tr>';
+    return;
+  }
+  list.forEach(u => {
+    const tr = document.createElement('tr');
+    const color = avatarColor(u.name);
+    tr.innerHTML = `
+      <td>
+        <div class="flex items-center gap-3">
+          <div class="avatar" style="width:34px;height:34px;background:${color};font-size:12px;">${getInitials(u.name)}</div>
+          <div><div class="font-medium text-slate-900 text-[13.5px]">${u.name}</div><div class="text-[12px] text-slate-400">${u.email}</div></div>
+        </div>
+      </td>
+      <td><span class="badge ${roleColors[u.role]||'badge-gray'}">${u.role}</span></td>
+      <td class="text-slate-600">${u.dept}</td>
+      <td><span class="badge ${u.status==='Active'?'badge-green':'badge-red'}">${u.status}</span></td>
+      <td class="text-slate-500 text-[12.5px]">${fmtDate(u.joined)}</td>
+      <td>
+        <div class="flex items-center gap-1.5">
+          <button onclick="viewUser(${u.id})" class="action-btn action-view">View</button>
+          <button onclick="editUser(${u.id})" class="action-btn action-edit">Edit</button>
+          <button onclick="deleteUser(${u.id},'${u.name}')" class="action-btn action-delete">Delete</button>
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function filterUsers(q) {
+  const role = document.getElementById('role-filter').value;
+  const status = document.getElementById('status-filter').value;
+  let filtered = users.filter(u =>
+    (!q || u.name.toLowerCase().includes(q.toLowerCase()) || u.email.toLowerCase().includes(q.toLowerCase())) &&
+    (!role || u.role === role) &&
+    (!status || u.status === status)
+  );
+  renderUsers(filtered);
+}
+function applyFilters() { filterUsers(document.getElementById('global-search').value); }
+
+function viewUser(id) {
+  const u = users.find(x => x.id === id);
+  if (!u) return;
+  const color = avatarColor(u.name);
+  document.getElementById('view-user-content').innerHTML = `
+    <div class="flex items-center gap-4 mb-6">
+      <div class="avatar" style="width:56px;height:56px;background:${color};font-size:18px;">${getInitials(u.name)}</div>
+      <div>
+        <h4 class="text-lg font-bold text-slate-900">${u.name}</h4>
+        <span class="badge ${roleColors[u.role]||'badge-gray'} mt-1">${u.role}</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4 text-sm">
+      <div><p class="text-slate-400 text-xs mb-0.5">Email</p><p class="font-medium text-slate-800">${u.email}</p></div>
+      <div><p class="text-slate-400 text-xs mb-0.5">Phone</p><p class="font-medium text-slate-800">${u.phone||'—'}</p></div>
+      <div><p class="text-slate-400 text-xs mb-0.5">Department</p><p class="font-medium text-slate-800">${u.dept}</p></div>
+      <div><p class="text-slate-400 text-xs mb-0.5">Status</p><span class="badge ${u.status==='Active'?'badge-green':'badge-red'}">${u.status}</span></div>
+      <div><p class="text-slate-400 text-xs mb-0.5">Joined</p><p class="font-medium text-slate-800">${fmtDate(u.joined)}</p></div>
+    </div>`;
+  openModal('view-user-modal');
+}
+
+function editUser(id) {
+  editingId = id;
+  const u = users.find(x => x.id === id);
+  if (!u) return;
+  const [fname, ...rest] = u.name.split(' ');
+  document.getElementById('modal-user-title').textContent = 'Edit User';
+  document.getElementById('user-fname').value = fname;
+  document.getElementById('user-lname').value = rest.join(' ');
+  document.getElementById('user-email').value = u.email;
+  document.getElementById('user-phone').value = u.phone || '';
+  document.getElementById('user-role').value = u.role;
+  document.getElementById('user-dept').value = u.dept;
+  document.getElementById('user-status').value = u.status;
+  openModal('add-user-modal');
+}
+
+function saveUser(e) {
+  e.preventDefault();
+  const fname = document.getElementById('user-fname').value.trim();
+  const lname = document.getElementById('user-lname').value.trim();
+  const name = fname + ' ' + lname;
+  const data = {
+    name, email: document.getElementById('user-email').value.trim(),
+    phone: document.getElementById('user-phone').value.trim(),
+    role: document.getElementById('user-role').value,
+    dept: document.getElementById('user-dept').value,
+    status: document.getElementById('user-status').value,
+  };
+  if (editingId) {
+    const idx = users.findIndex(x => x.id === editingId);
+    users[idx] = { ...users[idx], ...data };
+    showToast('User updated successfully!', 'success');
+  } else {
+    users.push({ id: Date.now(), joined: new Date().toISOString().split('T')[0], ...data });
+    showToast('User added successfully!', 'success');
+  }
+  editingId = null;
+  document.getElementById('modal-user-title').textContent = 'Add New User';
+  e.target.reset();
+  closeModal('add-user-modal');
+  renderUsers(users);
+}
+
+function deleteUser(id, name) {
+  deletingId = id;
+  document.getElementById('delete-user-name').textContent = name;
+  openModal('delete-user-modal');
+}
+function confirmDelete() {
+  users = users.filter(u => u.id !== deletingId);
+  closeModal('delete-user-modal');
+  showToast('User deleted.', 'warning');
+  renderUsers(users);
+}
+
+renderUsers(users);
+</script>
+</body>
+</html>

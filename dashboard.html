@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — NOVA ERP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-slate-50">
+
+<!-- Sidebar overlay (mobile) -->
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebarOverlay()"></div>
+
+<div class="flex">
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-slate-900 flex flex-col z-40 overflow-y-auto">
+  <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700/50 flex-shrink-0">
+    <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+    </div>
+    <div><div class="text-white font-bold text-[17px] leading-none">NOVA</div><div class="text-indigo-400 text-[11px] font-medium mt-0.5">ERP System</div></div>
+  </div>
+  <nav class="flex-1 px-3 py-4">
+    <p class="text-[10.5px] font-semibold text-slate-500 uppercase tracking-widest mb-2 px-2">Main Menu</p>
+    <div class="space-y-0.5">
+      <a href="dashboard.html" class="nav-link active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+      <a href="users.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management</a>
+      <a href="inventory.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>Inventory</a>
+      <a href="sales.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Sales</a>
+      <a href="hr.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>HR Management</a>
+      <a href="reports.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Reports</a>
+    </div>
+    <p class="text-[10.5px] font-semibold text-slate-500 uppercase tracking-widest mt-5 mb-2 px-2">System</p>
+    <div class="space-y-0.5">
+      <a href="#" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
+    </div>
+  </nav>
+  <div class="px-4 py-4 border-t border-slate-700/50 flex-shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="avatar" style="width:34px;height:34px;background:#6366F1;font-size:12px;">AJ</div>
+      <div class="flex-1 min-w-0"><div class="text-white text-[13px] font-medium truncate">Alex Johnson</div><div class="text-slate-400 text-[11px]">Administrator</div></div>
+      <a href="index.html" title="Sign out" class="text-slate-400 hover:text-red-400 p-1 transition-colors"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></a>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<div id="main-content" class="flex-1 ml-64">
+
+  <!-- NAVBAR -->
+  <header class="bg-white border-b border-slate-200 px-6 h-16 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-4">
+      <button onclick="toggleSidebar()" class="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div>
+        <h1 class="text-[15px] font-semibold text-slate-900">Dashboard</h1>
+        <p class="text-[11px] text-slate-400">Friday, April 18, 2026</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="hidden md:flex search-wrap" style="width:220px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="global-search" type="text" placeholder="Search anything…">
+      </div>
+      <button class="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+      </button>
+      <div class="dropdown">
+        <button onclick="toggleDropdown('nav-dd')" class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+          <div class="avatar" style="width:28px;height:28px;background:#6366F1;font-size:10px;">AJ</div>
+          <span class="text-[13px] font-medium text-slate-700 hidden sm:block">Alex J.</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="nav-dd" class="dropdown-menu">
+          <div class="px-4 py-3 border-b border-slate-100"><p class="text-[13px] font-semibold text-slate-900">Alex Johnson</p><p class="text-xs text-slate-400">admin@nova.com</p></div>
+          <a href="#" class="dropdown-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a>
+          <a href="#" class="dropdown-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg>Settings</a>
+          <div class="border-t border-slate-100 my-1"></div>
+          <a href="index.html" class="dropdown-item danger"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="p-6 space-y-6">
+
+    <!-- Welcome banner -->
+    <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 text-white flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold mb-1">Good morning, Alex! 👋</h2>
+        <p class="text-indigo-200 text-sm">Here's what's happening with your business today.</p>
+      </div>
+      <div class="flex gap-3">
+        <a href="reports.html" class="bg-white/20 hover:bg-white/30 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">View Reports</a>
+        <a href="sales.html" class="bg-white text-indigo-700 text-sm font-semibold px-4 py-2 rounded-lg hover:bg-indigo-50 transition-colors">New Order</a>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div class="kpi-card">
+        <div class="flex items-start justify-between mb-4">
+          <div class="icon-wrap bg-indigo-50"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <span class="trend-up">↑ 12.5%</span>
+        </div>
+        <p class="text-2xl font-bold text-slate-900">$124,500</p>
+        <p class="text-sm text-slate-500 mt-1">Total Revenue</p>
+        <div class="progress-bar mt-3"><div class="progress-fill bg-indigo-500" style="width:72%"></div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="flex items-start justify-between mb-4">
+          <div class="icon-wrap bg-emerald-50"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+          <span class="trend-up">↑ 8.2%</span>
+        </div>
+        <p class="text-2xl font-bold text-slate-900">1,429</p>
+        <p class="text-sm text-slate-500 mt-1">Total Orders</p>
+        <div class="progress-bar mt-3"><div class="progress-fill bg-emerald-500" style="width:60%"></div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="flex items-start justify-between mb-4">
+          <div class="icon-wrap bg-violet-50"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <span class="trend-up">↑ 3.7%</span>
+        </div>
+        <p class="text-2xl font-bold text-slate-900">573</p>
+        <p class="text-sm text-slate-500 mt-1">Active Users</p>
+        <div class="progress-bar mt-3"><div class="progress-fill bg-violet-500" style="width:48%"></div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="flex items-start justify-between mb-4">
+          <div class="icon-wrap bg-amber-50"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="trend-up">↑ 4.1%</span>
+        </div>
+        <p class="text-2xl font-bold text-slate-900">24.8%</p>
+        <p class="text-sm text-slate-500 mt-1">Conversion Rate</p>
+        <div class="progress-bar mt-3"><div class="progress-fill bg-amber-500" style="width:25%"></div></div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+
+      <!-- Revenue Chart -->
+      <div class="card xl:col-span-2 p-5">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h3 class="font-semibold text-slate-900 text-[15px]">Revenue Overview</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Monthly performance — 2026</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button class="btn btn-sm btn-primary" id="chart-monthly" onclick="switchChart('monthly')">Monthly</button>
+            <button class="btn btn-sm btn-secondary" id="chart-quarterly" onclick="switchChart('quarterly')">Quarterly</button>
+          </div>
+        </div>
+        <div class="chart-wrap" style="height:260px;">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Category Doughnut -->
+      <div class="card p-5">
+        <div class="mb-5">
+          <h3 class="font-semibold text-slate-900 text-[15px]">Sales by Category</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Current period breakdown</p>
+        </div>
+        <div class="chart-wrap" style="height:180px;">
+          <canvas id="categoryChart"></canvas>
+        </div>
+        <div class="mt-4 space-y-2">
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block"></span><span class="text-slate-600">Electronics</span></div>
+            <span class="font-semibold text-slate-800">42%</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span><span class="text-slate-600">Furniture</span></div>
+            <span class="font-semibold text-slate-800">28%</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-violet-500 inline-block"></span><span class="text-slate-600">Accessories</span></div>
+            <span class="font-semibold text-slate-800">18%</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span><span class="text-slate-600">Other</span></div>
+            <span class="font-semibold text-slate-800">12%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Recent Orders + Activity -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+
+      <!-- Recent Orders -->
+      <div class="card xl:col-span-2 overflow-hidden">
+        <div class="flex items-center justify-between px-5 pt-5 pb-4">
+          <div>
+            <h3 class="font-semibold text-slate-900 text-[15px]">Recent Orders</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Latest 5 transactions</p>
+          </div>
+          <a href="sales.html" class="text-indigo-600 text-xs font-medium hover:text-indigo-800 transition-colors">View all →</a>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="dash-orders"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Activity Feed -->
+      <div class="card p-5">
+        <h3 class="font-semibold text-slate-900 text-[15px] mb-4">Recent Activity</h3>
+        <div class="space-y-4" id="activity-feed"></div>
+      </div>
+    </div>
+
+    <!-- Quick Stats Row -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-semibold text-slate-800 text-sm">Low Stock Alert</h4>
+          <span class="badge badge-red">3 items</span>
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-600">Wireless Mouse</span>
+            <span class="font-medium text-red-600">8 left</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-600">Ergonomic Chair</span>
+            <span class="font-medium text-red-600">3 left</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-600">USB-C Hub</span>
+            <span class="font-medium text-red-600">Out of stock</span>
+          </div>
+        </div>
+        <a href="inventory.html" class="block mt-4 text-xs text-indigo-600 font-medium hover:text-indigo-800">Manage inventory →</a>
+      </div>
+
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-semibold text-slate-800 text-sm">Team Overview</h4>
+          <span class="badge badge-green">7 active</span>
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-600">Engineering</span>
+            <div class="progress-bar w-24"><div class="progress-fill bg-indigo-500" style="width:90%"></div></div>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-600">Sales</span>
+            <div class="progress-bar w-24"><div class="progress-fill bg-emerald-500" style="width:75%"></div></div>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-600">HR & Finance</span>
+            <div class="progress-bar w-24"><div class="progress-fill bg-violet-500" style="width:60%"></div></div>
+          </div>
+        </div>
+        <a href="hr.html" class="block mt-4 text-xs text-indigo-600 font-medium hover:text-indigo-800">HR dashboard →</a>
+      </div>
+
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-semibold text-slate-800 text-sm">Pending Actions</h4>
+          <span class="badge badge-yellow">5 tasks</span>
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2.5 text-sm">
+            <div class="w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0"></div>
+            <span class="text-slate-600">3 orders awaiting approval</span>
+          </div>
+          <div class="flex items-center gap-2.5 text-sm">
+            <div class="w-1.5 h-1.5 rounded-full bg-red-400 flex-shrink-0"></div>
+            <span class="text-slate-600">1 payroll pending review</span>
+          </div>
+          <div class="flex items-center gap-2.5 text-sm">
+            <div class="w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0"></div>
+            <span class="text-slate-600">2 new user requests</span>
+          </div>
+        </div>
+        <button onclick="showToast('All tasks marked as reviewed!','success')" class="block mt-4 text-xs text-indigo-600 font-medium hover:text-indigo-800 text-left">Mark all reviewed →</button>
+      </div>
+    </div>
+
+  </main>
+</div><!-- end main-content -->
+</div><!-- end flex -->
+
+<script src="assets/js/app.js"></script>
+<script>
+// ── Dashboard orders ──
+const statusColors = { Completed:'badge-green', Processing:'badge-blue', Pending:'badge-yellow', Cancelled:'badge-red' };
+const tbody = document.getElementById('dash-orders');
+DB.orders.slice(0,5).forEach(o => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="font-mono text-xs text-slate-500">${o.id}</td>
+    <td class="font-medium">${o.customer}</td>
+    <td class="font-semibold">${fmtCurrency(o.amount)}</td>
+    <td><span class="badge ${statusColors[o.status]||'badge-gray'}">${o.status}</span></td>`;
+  tbody.appendChild(tr);
+});
+
+// ── Activity feed ──
+const activities = [
+  { icon:'🛒', msg:'New order <b>#ORD-1001</b> from Tech Corp', time:'2m ago', color:'#6366F1' },
+  { icon:'👤', msg:'User <b>Daniel Lee</b> added to Engineering', time:'18m ago', color:'#10B981' },
+  { icon:'📦', msg:'Inventory alert: <b>USB-C Hub</b> out of stock', time:'1h ago', color:'#EF4444' },
+  { icon:'💰', msg:'Invoice <b>#INV-882</b> paid — $3,847', time:'3h ago', color:'#F59E0B' },
+  { icon:'📊', msg:'Monthly report generated for April 2026', time:'5h ago', color:'#8B5CF6' },
+];
+const feed = document.getElementById('activity-feed');
+activities.forEach(a => {
+  const div = document.createElement('div');
+  div.className = 'flex items-start gap-3';
+  div.innerHTML = `
+    <div style="width:32px;height:32px;border-radius:8px;background:${a.color}18;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">${a.icon}</div>
+    <div><p class="text-[13px] text-slate-700 leading-snug">${a.msg}</p><p class="text-[11px] text-slate-400 mt-0.5">${a.time}</p></div>`;
+  feed.appendChild(div);
+});
+
+// ── Charts ──
+const monthlyData = { labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], data:[89500,95200,88700,108700,115200,102400,118900,124500,0,0,0,0] };
+const quarterlyData = { labels:['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026'], data:[258000,315600,342100,389500,318400] };
+
+let revenueChart;
+function buildRevenueChart(type) {
+  const ctx = document.getElementById('revenueChart').getContext('2d');
+  if (revenueChart) revenueChart.destroy();
+  const d = type === 'monthly' ? monthlyData : quarterlyData;
+  const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+  gradient.addColorStop(0, 'rgba(99,102,241,0.2)');
+  gradient.addColorStop(1, 'rgba(99,102,241,0)');
+  revenueChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: d.labels,
+      datasets: [{ label:'Revenue', data: d.data, borderColor:'#6366F1', backgroundColor: gradient, borderWidth:2.5, pointBackgroundColor:'#6366F1', pointRadius:4, pointHoverRadius:6, tension:0.4, fill:true }]
+    },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: c => ' $' + c.raw.toLocaleString() } } }, scales:{ x:{ grid:{display:false}, ticks:{font:{size:11},color:'#94a3b8'} }, y:{ grid:{color:'#f1f5f9'}, ticks:{font:{size:11},color:'#94a3b8', callback: v => v > 0 ? '$'+Math.round(v/1000)+'k' : '' } } } }
+  });
+}
+function switchChart(type) {
+  buildRevenueChart(type);
+  document.getElementById('chart-monthly').className = type === 'monthly' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+  document.getElementById('chart-quarterly').className = type === 'quarterly' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+}
+
+new Chart(document.getElementById('categoryChart').getContext('2d'), {
+  type: 'doughnut',
+  data: { labels:['Electronics','Furniture','Accessories','Other'], datasets:[{ data:[42,28,18,12], backgroundColor:['#6366F1','#10B981','#8B5CF6','#F59E0B'], borderWidth:0, hoverOffset:4 }] },
+  options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: c => ' ' + c.label + ': ' + c.raw + '%' } } }, cutout:'70%' }
+});
+
+buildRevenueChart('monthly');
+</script>
+</body>
+</html>
